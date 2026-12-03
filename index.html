@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b12">
+<title>ENTRAINMENT HUB — Your screen. Your universe.</title>
+<style>
+:root{--bg:#090b12;--panel:#141824;--muted:#a5adbd;--text:#f6f7fb;--red:#e50914;--line:#293043}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+button,input{font:inherit}button{cursor:pointer}.topbar{height:76px;display:flex;align-items:center;gap:28px;padding:0 5.5%;position:absolute;z-index:5;top:0;width:100%;background:linear-gradient(180deg,rgba(0,0,0,.82),transparent)}
+.brand{font-size:23px;font-weight:950;letter-spacing:1.5px;color:#fff;text-decoration:none;white-space:nowrap}.brand span{color:var(--red)}
+.nav{display:flex;gap:20px}.nav a{color:#e4e7ee;text-decoration:none;font-size:14px}.nav a:hover{color:#fff}
+.top-actions{margin-left:auto;display:flex;align-items:center;gap:12px}.search{width:min(240px,30vw);background:rgba(10,12,18,.7);border:1px solid #596071;border-radius:6px;color:white;padding:10px 13px;outline:none}.search:focus{border-color:white}.profile{width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,#f43f5e,#7c3aed);display:grid;place-items:center;font-weight:800}
+.hero{min-height:620px;display:flex;align-items:flex-end;padding:150px 5.5% 90px;position:relative;background:linear-gradient(90deg,#090b12 0%,rgba(9,11,18,.88) 28%,rgba(9,11,18,.15) 75%),linear-gradient(0deg,#090b12 0%,transparent 45%),url('https://images.unsplash.com/photo-1489599849927-2ee91?auto=format&fit=crop&w=2000&q=85') center/cover}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,11,18,.96),rgba(9,11,18,.2)),linear-gradient(0deg,var(--bg),transparent 42%);pointer-events:none}
+.hero-content{position:relative;max-width:590px}.eyebrow{color:#ff6670;text-transform:uppercase;letter-spacing:3px;font-size:11px;font-weight:800}.hero h1{font-size:clamp(42px,6vw,76px);line-height:.98;margin:16px 0;letter-spacing:-2px}.hero p{color:#d5d9e2;line-height:1.65;max-width:540px;font-size:15px}.meta{display:flex;gap:12px;align-items:center;color:#d2d6df;font-size:13px;margin:18px 0}.tag{border:1px solid #687083;border-radius:3px;padding:3px 7px}.actions{display:flex;gap:12px;margin-top:25px}.btn{border:0;border-radius:5px;padding:12px 20px;font-weight:800;display:inline-flex;gap:9px;align-items:center}.primary{background:#fff;color:#111}.primary:hover{background:#ddd}.secondary{background:rgba(109,117,135,.55);color:white}.secondary:hover{background:rgba(109,117,135,.8)}
+main{padding:0 5.5% 60px}.toolbar{display:flex;align-items:center;justify-content:space-between;margin:0 0 18px;gap:12px}.toolbar h2{font-size:21px;margin:0}.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{border:1px solid #394154;background:transparent;color:#cbd1dc;padding:7px 12px;border-radius:30px;font-size:12px}.filter.active,.filter:hover{background:#fff;color:#111;border-color:#fff}
+.row-section{margin:0 0 38px}.row-section h2{font-size:20px;margin:0 0 15px}.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}.card{position:relative;min-width:0;border-radius:9px;overflow:hidden;background:var(--panel);transition:transform .22s,box-shadow .22s;cursor:pointer}.card:hover{transform:translateY(-6px) scale(1.025);box-shadow:0 15px 35px #0009;z-index:2}.poster{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;filter:saturate(.88)}.card-info{padding:11px 12px 13px}.card-title{font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card-sub{font-size:11px;color:var(--muted);margin-top:5px}.card-actions{display:flex;gap:7px;margin-top:10px}.mini{border:1px solid #454d5e;color:white;background:#222938;border-radius:5px;padding:6px 9px;font-size:11px}.mini:hover{background:#fff;color:#111}.empty{padding:35px;text-align:center;color:var(--muted);background:#111622;border-radius:10px;grid-column:1/-1}
+footer{border-top:1px solid var(--line);padding:28px 5.5%;color:#7e8799;font-size:12px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.overlay{position:fixed;inset:0;background:#000c;z-index:20;display:none;align-items:center;justify-content:center;padding:20px}.overlay.show{display:flex}.modal{background:#121723;border:1px solid #30394d;border-radius:12px;max-width:850px;width:100%;max-height:90vh;overflow:auto;box-shadow:0 25px 80px #000}.modal-head{position:relative;height:300px;background-size:cover;background-position:center}.modal-head:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#121723,transparent 70%)}.close{position:absolute;right:15px;top:15px;z-index:2;border:0;border-radius:50%;width:36px;height:36px;background:#10131dcc;color:#fff;font-size:21px}.modal-body{padding:0 25px 25px;position:relative;margin-top:-25px}.modal-body h2{font-size:30px;margin:0 0 8px}.modal-body p{color:#c0c7d4;line-height:1.6}.modal-buttons{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.video-wrap{display:none;padding:0 22px 22px}.video-wrap.show{display:block}.video-wrap video{width:100%;max-height:420px;background:#000;border-radius:8px}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#f5f5f5;color:#111;padding:11px 18px;border-radius:7px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}.toast.show{opacity:1}
+@media(max-width:900px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.nav{display:none}.hero{min-height:560px}}
+@media(max-width:560px){.topbar{padding:0 4%;gap:10px}.brand{font-size:17px}.search{width:38vw;padding:9px}.hero{min-height:590px;padding:130px 5% 75px;background-position:60% center}.hero h1{font-size:48px}main{padding:0 4% 45px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.toolbar{align-items:flex-start;flex-direction:column}.modal-head{height:210px}.modal-body{padding:0 17px 20px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#">ENTRAINMENT<span> HUB</span></a>
+  <nav class="nav"><a href="#home">Home</a><a href="#trending">Trending</a><a href="#movies">Movies</a><a href="#series">Series</a><a href="#mylist">My List</a></nav>
+  <div class="top-actions"><input id="search" class="search" type="search" placeholder="Search titles..." aria-label="Search titles"><div class="profile" title="Your profile">EH</div></div>
+</header>
+<section class="hero" id="home">
+ <div class="hero-content">
+  <div class="eyebrow">Your screen. Your universe.</div>
+  <h1>Stories that<br>stay with you.</h1>
+  <div class="meta"><span>★ 9.2</span><span>2026</span><span class="tag">FEATURED</span><span>Adventure • Sci-Fi</span></div>
+  <p>Step into a world of unforgettable stories. Discover your next favourite, explore the collection, and build a watchlist made just for you.</p>
+  <div class="actions"><button class="btn primary" id="heroPlay">▶ Play preview</button><button class="btn secondary" id="heroMore">ⓘ More info</button></div>
+ </div>
+</section>
+<main>
+ <section class="row-section" id="trending">
+  <div class="toolbar"><h2>Explore the collection</h2><div class="filters" id="filters"><button class="filter active" data-filter="All">All</button><button class="filter" data-filter="Action">Action</button><button class="filter" data-filter="Sci-Fi">Sci-Fi</button><button class="filter" data-filter="Drama">Drama</button><button class="filter" data-filter="Comedy">Comedy</button><button class="filter" data-filter="Animation">Animation</button></div></div>
+  <div class="cards" id="catalog"></div>
+ </section>
+ <section class="row-section" id="movies"><h2>Popular picks</h2><div class="cards" id="popular"></div></section>
+ <section class="row-section" id="mylist"><h2>My List <span style="font-size:12px;color:#9ba4b5;font-weight:400">(saved on this device)</span></h2><div class="cards" id="watchlist"></div></section>
+</main>
+<footer><span>© 2026 ENTRAINMENT HUB · Student project</span><span>Demo streaming experience · No paid subscription required</span></footer>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Title details">
+ <div class="modal"><div class="modal-head" id="modalImage"><button class="close" id="close" aria-label="Close">×</button></div><div class="modal-body"><div class="eyebrow">ENTRAINMENT HUB ORIGINAL COLLECTION</div><h2 id="modalTitle"></h2><div class="meta" id="modalMeta"></div><p id="modalDesc"></p><div class="modal-buttons"><button class="btn primary" id="playBtn">▶ Play preview</button><button class="btn secondary" id="saveBtn">＋ My List</button></div></div><div class="video-wrap" id="videoWrap"><video id="player" controls playsinline preload="none"><source src="https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">Your browser does not support video.</video></div></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const items=[
+{id:1,title:"Beyond the Horizon",genre:"Sci-Fi",year:2026,rating:"9.2",type:"Movie",desc:"A daring crew follows a mysterious signal beyond the edge of the known universe. Their discovery changes everything they thought they knew.",img:"https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1000&q=80"},
+{id:2,title:"The Last Mission",genre:"Action",year:2025,rating:"8.8",type:"Movie",desc:"One final mission. One impossible choice. An elite team races against time to prevent a global disaster.",img:"https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1000&q=80"},
+{id:3,title:"Midnight Stories",genre:"Drama",year:2026,rating:"8.6",type:"Series",desc:"In a city that never sleeps, six strangers discover that their lives are connected in unexpected ways.",img:"https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1000&q=80"},
+{id:4,title:"Laugh Track",genre:"Comedy",year:2024,rating:"8.1",type:"Series",desc:"Roommates, ridiculous plans, and the kind of chaos that turns an ordinary week into a story worth telling.",img:"https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1000&q=80"},
+{id:5,title:"Neon Dreams",genre:"Sci-Fi",year:2025,rating:"9.0",type:"Movie",desc:"In a dazzling future city, a young coder uncovers a secret hidden inside the world's most powerful artificial intelligence.",img:"https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1000&q=80"},
+{id:6,title:"Wild Planet",genre:"Animation",year:2024,rating:"8.9",type:"Movie",desc:"Join a curious little explorer on a colourful journey through extraordinary worlds and unlikely friendships.",img:"https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=1000&q=80"},
+{id:7,title:"Final Whistle",genre:"Drama",year:2025,rating:"8.4",type:"Series",desc:"An underdog college team fights for a championship while learning what it really means to play together.",img:"https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=1000&q=80"},
+{id:8,title:"Shadow Protocol",genre:"Action",year:2026,rating:"8.7",type:"Movie",desc:"A brilliant analyst is pulled into a dangerous world of secrets, double-crosses, and high-stakes decisions.",img:"https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1000&q=80"},
+{id:9,title:"Little Big World",genre:"Animation",year:2025,rating:"8.5",type:"Movie",desc:"A tiny hero discovers that even the smallest actions can make the biggest difference.",img:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=80"},
+{id:10,title:"After the Rain",genre:"Drama",year:2024,rating:"8.3",type:"Movie",desc:"A heartfelt story about fresh starts, old friendships, and finding hope in unexpected places.",img:"https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1000&q=80"}
+];
+let activeFilter="All", selected=null;
+const $=id=>document.getElementById(id);
+const saved=()=>JSON.parse(localStorage.getItem("eh-watchlist")||"[]");
+function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2100)}
+function card(item){return `<article class="card" data-id="${item.id}" tabindex="0" aria-label="View ${item.title}"><img class="poster" src="${item.img}" alt="${item.title} poster" loading="lazy"><div class="card-info"><div class="card-title">${item.title}</div><div class="card-sub">${item.year} · ${item.genre} · ★ ${item.rating}</div><div class="card-actions"><button class="mini details" data-id="${item.id}">Details</button><button class="mini add" data-id="${item.id}">${saved().includes(item.id)?"✓ Saved":"+ My List"}</button></div></div></article>`}
+function render(){const query=$("search").value.trim().toLowerCase();const filtered=items.filter(x=>(activeFilter==="All"||x.genre===activeFilter)&&(`${x.title} ${x.genre} ${x.type}`.toLowerCase().includes(query)));$("catalog").innerHTML=filtered.length?filtered.map(card).join(""):`<div class="empty">No titles found. Try another search or category.</div>`;$("popular").innerHTML=items.slice(0,5).map(card).join("");const list=items.filter(x=>saved().includes(x.id));$("watchlist").innerHTML=list.length?list.map(card).join(""):`<div class="empty">Your list is empty. Add a title using “+ My List”.</div>`}
+function openDetails(id){selected=items.find(x=>x.id===Number(id));if(!selected)return;$("modalImage").style.backgroundImage=`linear-gradient(0deg,#121723,transparent 80%),url('${selected.img}')`;$("modalTitle").textContent=selected.title;$("modalMeta").textContent=`${selected.year}  ·  ${selected.type}  ·  ${selected.genre}  ·  ★ ${selected.rating}`;$("modalDesc").textContent=selected.desc;$("saveBtn").textContent=saved().includes(selected.id)?"✓ Remove from My List":"＋ Add to My List";$("videoWrap").classList.remove("show");$("player").pause();$("overlay").classList.add("show")}
+function toggleSave(id){let arr=saved();id=Number(id);arr=arr.includes(id)?arr.filter(x=>x!==id):[...arr,id];localStorage.setItem("eh-watchlist",JSON.stringify(arr));render();if(selected&&selected.id===id)$("saveBtn").textContent=arr.includes(id)?"✓ Remove from My List":"＋ Add to My List";toast(arr.includes(id)?"Added to My List":"Removed from My List")}
+document.addEventListener("click",e=>{const d=e.target.closest(".details");const a=e.target.closest(".add");const c=e.target.closest(".card");if(d)openDetails(d.dataset.id);else if(a)toggleSave(a.dataset.id);else if(c)openDetails(c.dataset.id)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("card"))openDetails(e.target.dataset.id)});
+$("filters").addEventListener("click",e=>{if(!e.target.matches(".filter"))return;activeFilter=e.target.dataset.filter;document.querySelectorAll(".filter").forEach(b=>b.classList.toggle("active",b===e.target));render()});
+$("search").addEventListener("input",render);
+function play(){ $("videoWrap").classList.add("show");$("player").play().catch(()=>toast("Press play in the video player to start the preview."));$("videoWrap").scrollIntoView({behavior:"smooth",block:"nearest"})}
+function closeModal(){$("overlay").classList.remove("show");$("player").pause();$("videoWrap").classList.remove("show")}
+$("close").onclick=closeModal;$("overlay").addEventListener("click",e=>{if(e.target===$("overlay"))closeModal()});
+$("playBtn").onclick=play;$("saveBtn").onclick=()=>selected&&toggleSave(selected.id);
+$("heroPlay").onclick=()=>openDetails(1);$("heroMore").onclick=()=>openDetails(1);
+render();
+</script>
+</body>
+</html>
